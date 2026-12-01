@@ -1,42 +1,43 @@
 class Solution {
-    private:
-    bool check(int start,int n,vector<vector<int>> &graph,int color[]){
+public:
+bool checkColor(vector<vector<int>>& graph, vector<int>& visited, int start){
+    int n=graph.size();
         queue<int>q;
         q.push(start);
-        color[start]=0;
+        visited[start]=0;
         while(!q.empty()){
             int node=q.front();
             q.pop();
             for(auto it:graph[node]){
-                //if the adjacent node in not yet colored 
-                //the color it with opposite color
-                if(color[it]==-1){
-                    color[it]=!color[node];
+                if(visited[it]==-1){
                     q.push(it);
+                    visited[it]=!visited[node];
+                }else{
+                    if(visited[it]==visited[node]){
+                        return false;
+                    }
                 }
 
-                //is adjacent guyy having the same color 
-                //then 
-                else if(color[it]==color[node]) return false;
+                
+
             }
+
         }
-        return true; 
-    }
-public:
+        return true;
+}
     bool isBipartite(vector<vector<int>>& graph) {
+
         int n=graph.size();
-        int color[n];
+        vector<int>visited(n,-1);
         for(int i=0;i<n;i++){
-            color[i]=-1;
-        } 
-        for(int i=0;i<n;i++){
-            if(color[i]==-1){
-                if(check(i,n,graph,color)==false){
+            if(visited[i]==-1){
+                if(checkColor(graph,visited,i)==false){
                     return false;
                 }
-
             }
         }
-        return true;   
+        return true;
+
+        
     }
 };

@@ -2,7 +2,9 @@ class Solution {
 public:
     int singleNumber(vector<int>& nums) {
         int n=nums.size();
+        /*
         int ans=0;
+        
         for(int bitIdx=0;bitIdx<=31;bitIdx++){
             int cnt=0;
             for(int i=0;i<n;i++){
@@ -15,6 +17,14 @@ public:
             }
         }
         return ans;
+        */
+        sort(nums.begin(),nums.end());
+        for(int i=1;i<n;i=i+3){
+            if(nums[i]!=nums[i-1]){
+                return nums[i-1];
+            }
+        }
+        return nums[n-1];
 
     }
 };

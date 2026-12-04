@@ -7,7 +7,7 @@ public:
         int r=0;
         while(r<n){
             if(nums[r]==0){
-                maxi=max(maxi,r-l);
+                
                 l=r+1;
             }
             else{
